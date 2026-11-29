@@ -1,5 +1,6 @@
 "use client";
 
+import VoiceCapture from "@/components/VoiceCapture";
 import { useState } from "react";
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
   const [bank, setBank] = useState("");
   const [branch, setBranch] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [transcript, setTranscript] = useState("");
 
   if (submitted) {
     return (
@@ -47,6 +49,27 @@ export default function Home() {
       </p>
 
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md space-y-4">
+        
+        <VoiceCapture
+          onTranscript={(text) => {
+            setTranscript(text);
+
+            const extractedName = text
+              .replace(/my name is/i, "")
+              .trim();
+
+            if (!name) {
+               setName(extractedName);
+            }
+          }}
+        />
+
+        {transcript && (
+          <div className="bg-gray-100 p-3 rounded">
+            <strong>Transcript:</strong>
+            <p>{transcript}</p>
+          </div>
+        )}
 
         <input
           className="w-full border p-2 rounded"
