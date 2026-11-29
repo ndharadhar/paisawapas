@@ -56,22 +56,63 @@ export default function Home() {
 
             const lowerText = text.toLowerCase();
 
-            if (lowerText.includes("my name is")) {
-              const extractedName = text
-                .replace(/my name is/i, "")
+            // Name extraction
+            if (
+              lowerText.includes("my name is") ||
+              lowerText.includes("i am")
+            ) {
+              let extractedName = text;
+
+              extractedName = extractedName.replace(
+                /^(my name is|i am)/i,
+                ""
+              );
+
+              extractedName = extractedName
+                .replace(/\.$/, "")
                 .trim();
 
               setName(extractedName);
+          }
+
+            // PAN extraction
+            const panMatch = text.match(
+              /([A-Z]{5}[0-9]{4}[A-Z])/i
+            );
+
+            if (panMatch) {
+              setPan(panMatch[1].toUpperCase());
             }
 
-            if (lowerText.includes("pan")) {
-              const panMatch = text.match(
-                /([A-Z]{5}[0-9]{4}[A-Z])/i
-              );
+            // Bank extraction
+            const knownBanks = [
+              "ICICI Bank",
+              "Canara Bank",
+              "State Bank of India",
+              "HDFC Bank",
+              "Axis Bank",
+            ];
 
-              if (panMatch) {
-                setPan(panMatch[1].toUpperCase());
+            for (const bank of knownBanks) {
+              if (
+                lowerText.includes(
+                  bank.toLowerCase()
+                )
+              ) {
+                setBank(bank);
+                break;
               }
+            }
+
+            // Branch extraction
+            const branchMatch = text.match(
+              /(.*) branch/i
+            );
+
+            if (branchMatch) {
+              setBranch(
+                branchMatch[1].trim()
+              );
             }
           }}
         />
