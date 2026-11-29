@@ -54,12 +54,24 @@ export default function Home() {
           onTranscript={(text) => {
             setTranscript(text);
 
-            const extractedName = text
-              .replace(/my name is/i, "")
-              .trim();
+            const lowerText = text.toLowerCase();
 
-            if (!name) {
-               setName(extractedName);
+            if (lowerText.includes("my name is")) {
+              const extractedName = text
+                .replace(/my name is/i, "")
+                .trim();
+
+              setName(extractedName);
+            }
+
+            if (lowerText.includes("pan")) {
+              const panMatch = text.match(
+                /([A-Z]{5}[0-9]{4}[A-Z])/i
+              );
+
+              if (panMatch) {
+                setPan(panMatch[1].toUpperCase());
+              }
             }
           }}
         />
