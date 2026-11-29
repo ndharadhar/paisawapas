@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaisaWapas
 
-## Getting Started
+Speak. Search. Recover.
 
-First, run the development server:
+PaisaWapas is a multilingual voice-first financial recovery assistant that helps Indian citizens discover potential unclaimed assets such as dormant bank deposits, forgotten fixed deposits, insurance proceeds, and mutual fund investments.
+
+## Problem
+
+Many Indian citizens have money locked in:
+
+- Dormant bank accounts
+- Forgotten fixed deposits
+- Unclaimed insurance policies
+- Unclaimed mutual fund investments
+
+Current recovery processes are fragmented and difficult to navigate, especially for users who are not comfortable with English or digital platforms.
+
+## Solution
+
+PaisaWapas provides a voice-first experience that allows users to:
+
+1. Provide information using voice input
+2. Validate identity information
+3. Search recovery sources
+4. View recovery opportunities
+5. Receive claim-readiness guidance
+
+## Current Prototype Features
+
+- User information collection
+- PAN capture
+- Bank and branch capture
+- Recovery opportunity results screen
+- Dockerized deployment
+- No API keys required
+
+## Tech Stack
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Docker
+- Docker Compose
+
+## Run Locally
+
+### Using Docker
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Using Node.js
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## No Secrets Required
 
-## Deploy on Vercel
+The application starts successfully without:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- OpenAI API keys
+- Google API keys
+- Gemini API keys
+- Any external credentials
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This ensures judges can run the project immediately.
+
+## Repository
+
+GitHub:
+
+https://github.com/ndharadhar/paisawapas
+
+## Future Roadmap
+
+- Real-time voice capture
+- English, Hindi and Marathi support
+- Multiple-bank search
+- Legal-heir workflows
+- Recovery source integrations
+- End-to-end claim assistance
+
+## Team
+
+Nitin Dharadhar
