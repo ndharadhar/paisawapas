@@ -2,6 +2,7 @@
 
 import VoiceCapture from "@/components/VoiceCapture";
 import { useState } from "react";
+import { demoData } from "@/data/demoData";
 
 export default function Home() {
   const [name, setName] = useState("");
@@ -10,6 +11,7 @@ export default function Home() {
   const [branch, setBranch] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [transcript, setTranscript] = useState("");
+  const [searchResult, setSearchResult] = useState<any>(null);
 
   if (submitted) {
     return (
@@ -30,9 +32,75 @@ export default function Home() {
             Recovery Sources
           </h2>
 
-          <p>✅ RBI UDGAM - HIGH</p>
-          <p>✅ Mutual Funds - MEDIUM</p>
-          <p>✅ Insurance - HIGH</p>
+          {searchResult ? (
+            <>
+              <div className="bg-green-100 border border-green-400 p-4 rounded-lg mb-4">
+                <h3 className="text-xl font-bold text-green-800">
+                  ✅ Recovery Opportunity Found
+                </h3>
+
+                <p className="mt-2">
+                  Demo Mode: Recovery data shown for demonstration purposes.
+                </p>
+              </div>
+
+              <div className="space-y-2">
+
+                <p>
+                  <strong>Name:</strong> {searchResult.name}
+                </p>
+
+                <p>
+                  <strong>Institution:</strong> {searchResult.bank}
+                </p>
+
+                <p>
+                  <strong>Branch:</strong> {searchResult.branch}
+                </p>
+
+                <p className="text-2xl font-bold text-blue-700 mt-4">
+                  Potential Recovery Amount
+                </p>
+
+                <p className="text-4xl font-bold text-green-700">
+                  {searchResult.amount}
+                </p>
+
+                <p>
+                  <strong>Confidence:</strong>{" "}
+                {searchResult.confidence}
+                </p>
+
+                <p>
+                  <strong>Claim Readiness:</strong> HIGH
+                </p>
+
+              </div>
+
+              <div className="mt-6 bg-gray-100 p-4 rounded">
+
+                <h4 className="font-semibold">
+                  Documents Available
+                </h4>
+
+                <p>✅ Name</p>
+                <p>✅ Bank Information</p>
+
+                <h4 className="font-semibold mt-4">
+                  Recommended Documents
+                </h4>
+
+                <p>□ PAN Card</p>
+                <p>□ Passbook Copy</p>
+                <p>□ Address Proof</p>
+
+              </div>
+            </>
+          ) : (
+            <p>
+              No recovery opportunities found.
+            </p>
+          )}
         </div>
       </main>
     );
@@ -154,12 +222,24 @@ export default function Home() {
 
         <button
           className="w-full bg-blue-700 text-white p-3 rounded hover:bg-blue-800"
-          onClick={() => setSubmitted(true)}
+          onClick={() => {
+            const match = demoData.find(
+              (item) =>
+                item.name.toLowerCase() ===
+                  name.toLowerCase() &&
+                item.bank.toLowerCase() ===
+                  bank.toLowerCase()
+            );
+
+            setSearchResult(match || null);
+
+            setSubmitted(true);
+          }}
         >
           Search Recovery Sources
         </button>
 
-      </div>
+        </div>
     </main>
   );
 }
