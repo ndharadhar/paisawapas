@@ -22,14 +22,13 @@ export default function Home() {
 
         <div className="space-y-2">
           <p><strong>Name:</strong> {name}</p>
-          <p><strong>PAN:</strong> {pan}</p>
           <p><strong>Bank:</strong> {bank}</p>
           <p><strong>Branch:</strong> {branch}</p>
         </div>
 
         <div className="mt-8 p-4 bg-white rounded-lg shadow">
           <h2 className="text-2xl font-semibold mb-3">
-            Recovery Sources
+            Recovery Assessment
           </h2>
 
           {searchResult ? (
@@ -112,8 +111,14 @@ export default function Home() {
         PaisaWapas
       </h1>
 
-      <p className="mb-8 text-gray-700">
+      <p className="mb-2 text-gray-700">
         Speak. Search. Recover.
+      </p>
+
+      <p className="mb-8 text-center text-gray-500">
+        Voice-first recovery assistant for
+        dormant bank accounts and
+        unclaimed financial assets.
       </p>
 
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md space-y-4">
@@ -185,6 +190,16 @@ export default function Home() {
           }}
         />
 
+        <p className="text-sm text-gray-500 text-center">
+          Try saying:
+          <br />
+          "My name is Sunil Patil"
+          <br />
+          "ICICI Bank"
+          <br />
+          "Pune Camp branch"
+        </p>
+
         {transcript && (
           <div className="bg-gray-100 p-3 rounded">
             <strong>Transcript:</strong>
@@ -198,14 +213,14 @@ export default function Home() {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-
+        {/*
         <input
           className="w-full border p-2 rounded"
           placeholder="PAN Number"
           value={pan}
           onChange={(e) => setPan(e.target.value)}
         />
-
+        */}
         <input
           className="w-full border p-2 rounded"
           placeholder="Bank Name"
